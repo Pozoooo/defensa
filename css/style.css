@@ -1,0 +1,1057 @@
+/* =======================================================
+   RESETEO Y CONFIGURACIÓN BÁSICA
+   ======================================================= */
+
+/* Reseteo básico del navegador: Quita márgenes por defecto para tener control total */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Asegura que el padding no aumente el tamaño de las cajas */
+}
+
+/* Variables de colores - paleta principal (Para cambiar colores fácilmente aquí) */
+:root {
+    --color-principal: #2A9D8F;
+    /* Verde azulado */
+    --color-secundario: #264653;
+    /* Azul oscuro */
+    --color-acento: #E9C46A;
+    /* Amarillo mostaza */
+    --texto: #333;
+    --fondo-suave: #f4f4f4;
+    --blanco: #ffffff;
+    --fuente-base: 'Montserrat', sans-serif;
+    --fuente-titulos: 'Lato', sans-serif;
+}
+
+/* Estilos generales del cuerpo de la página */
+body {
+    font-family: var(--fuente-base);
+    color: var(--texto);
+    background-color: var(--blanco);
+    line-height: 1.6;
+}
+
+/* =======================================================
+   CABECERA (HEADER) Y NAVEGACIÓN
+   ======================================================= */
+
+/* Cabecera pegajosa: Se mantiene arriba al hacer scroll */
+header {
+    background-color: var(--blanco);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra suave abajo */
+    position: sticky; /* Efecto pegajoso */
+    top: 0;
+    z-index: 1000;
+    /* Para que quede siempre encima de otros elementos */
+}
+
+/* La barra de noticias/texto que se mueve sola arriba */
+.barra-movimiento {
+    background-color: var(--color-secundario);
+    color: var(--blanco);
+    padding: 10px 0;
+    overflow: hidden; /* Oculta el texto que se sale de la caja */
+    white-space: nowrap; /* Evita saltos de línea */
+}
+
+/* Configuración de la animación del texto deslizante */
+.texto-movimiento {
+    display: inline-block;
+    padding-left: 100%; /* Empieza fuera de la pantalla a la derecha */
+    animation: moverTexto 20s linear infinite; /* Animación infinita de 20 segundos */
+    font-weight: bold;
+}
+
+/* Definición de la animación: mueve el texto de derecha a izquierda */
+@keyframes moverTexto {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100%, 0);
+    }
+}
+
+/* Navegación principal: Distribuye logo y menú a los extremos */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+}
+
+/* Contenedor del logo */
+nav .zona-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+nav .zona-logo img {
+    height: 40px;
+}
+
+/* Enlaces generales */
+.enlace-home {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Lista del menú de navegación */
+nav ul {
+    list-style: none;
+    /* Quitamos los puntos de la lista */
+    display: flex; /* Pone los elementos en fila horizontal */
+    gap: 20px; /* Espacio entre botones del menú */
+}
+
+/* Estilo de los enlaces del menú */
+nav ul li a {
+    text-decoration: none;
+    color: var(--color-secundario);
+    font-weight: 500;
+    transition: color 0.3s; /* Suaviza el cambio de color */
+}
+
+/* Cambio de color al pasar el ratón por el menú */
+nav ul li a:hover {
+    color: var(--color-principal);
+}
+
+/* Iconos de redes sociales en la parte superior */
+.redes-top a {
+    margin-right: 10px;
+    font-size: 1.2rem;
+    color: var(--color-secundario);
+    text-decoration: none;
+}
+
+/* =======================================================
+   PARTE I: PORTADA (HERO SECTION)
+   ======================================================= */
+
+.portada-principal {
+    height: 100vh; /* Ocupa toda la altura de la pantalla */
+    /* Fondo con imagen y una capa oscura (gradiente) encima para que se lea el texto */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('../img/principal.png');
+    background-size: cover; /* Ajusta la imagen para cubrir todo */
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center; /* Centra horizontalmente */
+    text-align: center;
+    color: var(--blanco);
+    padding: 0 20px;
+}
+
+/* Título principal grande */
+.portada-principal h1 {
+    font-family: var(--fuente-titulos);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Sombra negra para leer mejor */
+}
+
+/* Contenedor de botones de la portada */
+.botones-acceso {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* =======================================================
+   ESTILOS DE BOTONES (COMPONENTES)
+   ======================================================= */
+
+.boton {
+    padding: 15px 40px;
+    border-radius: 50px; /* Bordes totalmente redondos */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    border: 2px solid transparent;
+}
+
+/* Botón sólido (con color de fondo) */
+.boton-principal {
+    background-color: var(--color-principal);
+    color: var(--blanco);
+}
+
+.boton-principal:hover {
+    background-color: var(--color-secundario);
+
+    /* Efecto de elevación (sombra) al pasar el ratón */
+    box-shadow: 0 5px 15px rgba(42, 157, 143, 0.4);
+}
+
+/* Botón transparente con borde */
+.boton-borde {
+    background-color: transparent;
+    border: 2px solid var(--blanco);
+    color: var(--blanco);
+}
+
+.boton-borde:hover {
+    background-color: var(--blanco); /* Se rellena de blanco al pasar el ratón */
+    color: var(--color-secundario);
+
+}
+
+/* =======================================================
+   PARTE II: SECCIÓN BENEFICIOS
+   ======================================================= */
+
+.seccion-beneficios {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas bajen si no caben */
+    justify-content: space-between;
+    padding: 4rem 5%;
+    gap: 30px;
+    background-color: var(--fondo-suave);
+}
+
+/* Tarjetas individuales de beneficios */
+.tarjeta-info {
+    flex: 1; /* Crecen para ocupar el mismo espacio */
+    background: var(--blanco);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+/* Iconos dentro de las tarjetas */
+.tarjeta-info i {
+    font-size: 3.5rem;
+    color: var(--color-secundario);
+    margin-bottom: 20px;
+}
+
+.tarjeta-info h3 {
+    margin-bottom: 15px;
+    color: var(--color-secundario);
+}
+
+.tarjeta-info a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =======================================================
+   PARTE III: FOOTER (PIE DE PÁGINA)
+   ======================================================= */
+
+footer {
+    background-color: var(--color-secundario);
+    color: var(--blanco);
+    padding: 4rem 5% 1rem;
+}
+
+/* Contenedor principal del footer */
+.contenido-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Columnas dentro del footer */
+.columna-pie {
+    flex: 1;
+    /* Para que todas ocupen lo mismo */
+    min-width: 180px;
+    /* Evita que se aplasten demasiado en móviles */
+    /* Sobrescribir estilos globales de nav para evitar conflictos */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+}
+
+.columna-pie h4 {
+    margin-bottom: 20px;
+    color: var(--color-principal);
+}
+
+.columna-pie ul {
+    list-style: none;
+    /* Sobrescribimos el display: flex horizontal del menú principal para que sea vertical */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.columna-pie ul li {
+    margin-bottom: 0;
+    /* Controlado por el gap */
+}
+
+.columna-pie ul li a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: block;
+    /* Para mejorar el área de clic */
+}
+
+.columna-pie ul li a:hover {
+    color: var(--color-principal);
+}
+
+/* Formulario pequeño de suscripción en el footer */
+.suscripcion form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.suscripcion input {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Barra inferior del copyright y redes */
+.pie-abajo {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.redes-pie a {
+    color: var(--blanco);
+    margin-left: 15px;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+/* =======================================================
+   PARTE IV: PRECIOS Y PLANES
+   ======================================================= */
+
+.seccion-precios {
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.contenedor-precios {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+/* Tarjeta individual de precio */
+.tarjeta-precio {
+    background: var(--blanco);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+/* Estilo especial para la tarjeta "Destacada" (la del medio) */
+.tarjeta-precio.destacado {
+    border: 2px solid var(--color-principal);
+    transform: scale(1.05);
+    /* Un poco más grande para resaltar */
+}
+
+.precio-grande {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-secundario);
+    margin: 1rem 0;
+}
+
+.tarjeta-precio ul {
+    list-style: none;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.tarjeta-precio ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* =======================================================
+   FORMULARIO DE REGISTRO
+   ======================================================= */
+
+.form-registro {
+    max-width: 600px;
+    margin: 4rem auto; /* Centrado automático */
+    padding: 2rem;
+    background: var(--blanco);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.grupo-form {
+    margin-bottom: 1.5rem;
+}
+
+.grupo-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.grupo-form input,
+.grupo-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+/* =======================================================
+   PARTE V: RUTINAS
+   ======================================================= */
+
+.cabecera-rutinas {
+    background-color: var(--color-secundario);
+    color: var(--blanco);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+/* Botones de filtro (Principiante, Intermedio, etc.) */
+.filtros-rutina {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.boton-filtro {
+    padding: 10px 20px;
+    border: 1px solid var(--color-principal);
+    background: transparent;
+    color: var(--color-secundario);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton-filtro:hover,
+.boton-filtro.activo {
+    background: var(--color-principal);
+    color: var(--blanco);
+}
+
+/* Grid automático para las rutinas */
+.grid-rutinas {
+    display: grid;
+    /* Crea tantas columnas como quepan (mínimo 300px cada una) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 2rem 5%;
+}
+
+.ficha-rutina {
+    background: var(--blanco);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.imagen-rutina {
+    height: 200px;
+    background-color: #ddd;
+    background-size: cover;
+    background-position: center;
+}
+
+.contenido-rutina {
+    padding: 1.5rem;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    color: var(--blanco);
+}
+
+/* Colores específicos para etiquetas de dificultad */
+.etiqueta.principiante {
+    background-color: #2A9D8F;
+}
+
+.etiqueta.intermedio {
+    background-color: #E9C46A;
+}
+
+.etiqueta.avanzado {
+    background-color: #E76F51;
+}
+
+/* =======================================================
+   PARTE VI: BLOG (LISTADO)
+   ======================================================= */
+
+.grid-blog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 4rem 5%;
+}
+
+.ficha-blog {
+    background: var(--blanco);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.imagen-blog {
+    height: 200px;
+    background-color: #eee;
+    background-size: cover;
+}
+
+.contenido-blog {
+    padding: 1.5rem;
+}
+
+.meta-info {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+/* =======================================================
+   MODALES PARA RUTINAS (TRUCO CSS :TARGET)
+   ======================================================= */
+/* Esto permite abrir popups sin usar JavaScript, solo con enlaces */
+
+.modal-rutina {
+    display: none;
+    /* Oculto por defecto */
+    padding: 2rem 5%;
+    width: 100%;
+    min-height: 60vh;
+    /* Altura mínima para que no quede pegado */
+    animation: aparecer 0.5s ease;
+}
+
+/* Animación de entrada del modal */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cuando el ID del modal está en la URL (al hacer click en "Ver Rutina"), se muestra */
+.modal-rutina:target {
+    display: block;
+}
+
+/* IMPORTANTE: Si un modal está activo, ocultamos la "vista general" (Grid + Portada)
+   Esto requiere que los modales estén ANTES en el HTML (usamos virgulilla ~ para hermanos siguientes) */
+.modal-rutina:target~.vista-rutinas {
+    display: none;
+}
+
+/* Estilo interno del modal */
+.contenido-modal {
+    background: var(--blanco);
+    width: 100%;
+    max-width: 1000px;
+    /* Ancho máximo para lectura cómoda */
+    margin: 0 auto;
+    /* Centrado */
+    padding: 0;
+    box-shadow: none;
+    /* Sin altura forzada, fluye con el contenido */
+}
+
+/* Botón "Volver atrás" dentro del modal */
+.cerrar-modal {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--color-secundario);
+    font-weight: bold;
+    border: 1px solid var(--color-secundario);
+    padding: 10px 20px;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.cerrar-modal:hover {
+    background: var(--color-secundario);
+    color: var(--blanco);
+}
+
+.cerrar-modal::before {
+    content: "← ";
+    /* Flecha visual añadida con CSS */
+    font-weight: bold;
+}
+
+/* Caja negra donde iría el video */
+.video-placeholder {
+    width: 100%;
+    height: 300px;
+    background: #000;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    position: relative;
+}
+
+.lista-ejercicios {
+    list-style: none;
+    margin: 1.5rem 0;
+}
+
+.lista-ejercicios li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+.consejos-rutina {
+    background: var(--fondo-suave);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    border-left: 5px solid var(--color-acento);
+}
+
+.opciones-personalizar {
+    margin: 2rem 0;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+/* Refactorización: Estilos extraídos de HTML */
+.boton-suscribir {
+    padding: 10px;
+    width: 100%;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+
+.enlace-legal {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Clases generales refactorizadas */
+.enlace-activo {
+    color: var(--color-principal);
+}
+
+.portada-ajustada {
+    min-height: 40vh;
+    height: auto;
+    padding: 4rem 0;
+}
+
+.margen-top-10 {
+    margin-top: 10px;
+}
+
+/* Estilos específicos de enlaces del Blog */
+.enlace-leer-mas {
+    color: var(--color-principal);
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.seccion-suscripcion {
+    background-color: var(--fondo-suave);
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.form-suscripcion-inline {
+    max-width: 500px;
+    margin: 2rem auto;
+    display: flex;
+    gap: 10px;
+}
+
+.input-flex {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.boton-padding-largo {
+    padding: 15px 30px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Estilos extra para Planes */
+.boton-plan-borde {
+    color: var(--color-principal);
+    border-color: var(--color-principal);
+}
+
+.titulo-centrado {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.grupo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-auto {
+    width: auto;
+}
+
+.label-normal {
+    margin: 0;
+    font-weight: normal;
+}
+
+/* Ajustes finales de Rutinas */
+.label-bloque {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.boton-full {
+    width: 100%;
+    text-align: center;
+    display: block;
+}
+
+.boton-ver-rutina {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.boton-sin-borde-cursor {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+/* =======================================================
+   DETALLE BLOG (PÁGINA DE ARTÍCULO INDIVIDUAL)
+   ======================================================= */
+
+.detalle-blog {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Cabecera del artículo */
+.blog-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.blog-header h1 {
+    font-size: 32px;
+    margin: 15px 0;
+    color: #2f4f4f;
+}
+
+/* Datos meta: fecha, autor, categoría */
+.meta-data-articulo {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 14px;
+    color: #7a7a7a;
+}
+
+.meta-data-articulo i {
+    color: #2bb0a6;
+    margin-right: 5px;
+}
+
+/* Etiquetas de colores para categorías del blog */
+.etiqueta {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+
+.etiqueta.nutricion {
+    background: #2bb0a6;
+}
+
+.etiqueta.ejercicio {
+    background: #3b82f6;
+}
+
+.etiqueta.bienestar {
+    background: #8b5cf6;
+}
+
+/* Imagen principal del artículo */
+.blog-hero img {
+    width: 100%;
+    border-radius: 16px;
+    margin: 30px 0;
+    object-fit: cover;
+}
+
+/* Estilos de tipografía dentro del artículo */
+.blog-contenido {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.blog-contenido h2 {
+    color: #2bb0a6;
+    margin-top: 30px;
+}
+
+.blog-contenido h3 {
+    margin-top: 30px;
+    color: #333;
+}
+
+/* Párrafo de introducción destacado con borde lateral */
+.blog-contenido .intro {
+    border-left: 4px solid #2bb0a6;
+    padding-left: 16px;
+    margin-bottom: 30px;
+    color: #555;
+    font-size: 17px;
+}
+
+/* Imagen insertada en medio del texto */
+.imagen-intercalada {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.imagen-intercalada img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 14px;
+}
+
+.imagen-intercalada figcaption {
+    font-size: 14px;
+    color: #777;
+    margin-top: 8px;
+}
+
+/* Sección de compartir en redes sociales */
+.blog-share {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.blog-share h3 {
+    margin-bottom: 15px;
+}
+
+.botones-share {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-social {
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-social.facebook {
+    background: #1877f2;
+}
+
+.btn-social.twitter {
+    background: #000000;
+}
+
+.btn-social.whatsapp {
+    background: #25d366;
+}
+
+/* Botón de volver al listado */
+.navegacion-blog {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.boton-borde {
+    border: 2px solid #2bb0a6;
+    color: #2bb0a6;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.boton-borde:hover {
+    background: #2bb0a6;
+    color: white;
+}
+
+/* =======================================================
+   REGLAS ESPECÍFICAS / ARREGLO DE GRID DE RUTINAS
+   ======================================================= */
+/* Nota: Esta clase ya existía arriba, aquí se re-declara para ajustar el margen */
+
+.grid-rutinas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    align-items: stretch; /* Estira las cajas para que midan lo mismo */
+    margin-top: 40px;
+}
+
+/* Tarjeta rutina: Usamos Flexbox vertical para alinear el botón abajo */
+.ficha-rutina {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imagen de la tarjeta */
+.imagen-rutina {
+    width: 100%;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Contenido de texto de la tarjeta */
+.contenido-rutina {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1; /* Ocupa todo el espacio disponible */
+}
+
+/* Empuja el botón al final de la tarjeta */
+.contenido-rutina a {
+    margin-top: auto;
+}
+
+/* =======================================================
+   SOBRE NOSOTROS / IFRAMES
+   ======================================================= */
+
+.contenido-general {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+
+.bloque-info {
+    margin-bottom: 30px;
+}
+
+.bloque-info h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.bloque-info p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.lista-valores {
+    padding-left: 20px;
+}
+
+.lista-valores li {
+    margin-bottom: 8px;
+}
+
+/* Estilos para incrustaciones (Iframe) en cabecera */
+.iframe-cabecera {
+    width: 100%;
+    height: 180px;
+    border: none;
+    display: block;
+    overflow: hidden;
+}
+
+/* Reset del body duplicado (estaba en el original) */
+body {
+    margin: 0;
+}
+
+/* Iframe del pie de página */
+.iframe-pie {
+    width: 100%;
+    height: 300px;
+    /* ajustado para que se vea entero el pie de pagina */
+    border: none;
+    display: block;
+    overflow: hidden;
+}
+
+/* Quitar barreras */
+.sin-barra .barra-movimiento {
+    display: none;
+}

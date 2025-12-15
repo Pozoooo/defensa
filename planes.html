@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes de Alimentación - HealthSync</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <section class="zona-logo">
+                <img src="img/logo.png" alt="HealthSync Logo">
+                <a href="index.html" class="enlace-home"><strong>HealthSync</strong></a>
+            </section>
+            <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="planes.html">Planes de Alimentación</a></li>
+                    <li><a href="rutinas.html">Rutinas de Ejercicio</a></li>
+                    <li><a href="seguimiento.html">Seguimiento</a></li>
+                    <li><a href="comunidad.html">Comunidad</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Reutilizo la clase portada-principal pero cambio altura -->
+        <section class="portada-principal portada-ajustada">
+            <h1>Planes de Alimentación</h1>
+            <p>Descubre el mejor plan nutricional adaptado a tus objetivos.</p>
+        </section>
+
+        <!-- Parte IV: Planes de Alimentación -->
+        <section class="seccion-precios">
+            <h2>Elige tu nivel de compromiso</h2>
+            <section class="contenedor-precios">
+
+                <section class="tarjeta-precio">
+                    <h3>Básico</h3>
+                    <p class="precio-grande">29.99€</p>
+                    <ul>
+                        <li>Plan de alimentación estándar</li>
+                        <li>Seguimiento básico</li>
+                        <li>Acceso a comunidad</li>
+                    </ul>
+                    <a href="#registro" class="boton boton-borde boton-plan-borde">Seleccionar</a>
+                </section>
+
+                <section class="tarjeta-precio">
+                    <h3>Intermedio</h3>
+                    <p class="precio-grande">49.99€</p>
+                    <ul>
+                        <li>Todo lo del Básico</li>
+                        <li>Plan de ejercicios</li>
+                        <li>Asesoría nutricional</li>
+                        <li>Recetas premium</li>
+                    </ul>
+                    <a href="#registro" class="boton boton-borde boton-plan-borde">Seleccionar</a>
+                </section>
+
+                <section class="tarjeta-precio">
+                    <h3>Avanzado</h3>
+                    <p class="precio-grande">79.99€</p>
+                    <ul>
+                        <li>Todo lo del Intermedio</li>
+                        <li>Plan 100% personalizado</li>
+                        <li>Análisis avanzado de progreso</li>
+                        <li>Chat directo con nutricionista</li>
+                    </ul>
+                    <a href="#registro" class="boton boton-borde boton-plan-borde">Seleccionar</a>
+                </section>
+
+            </section>
+        </section>
+
+        <!-- Formulario de Registro -->
+        <section id="registro" class="form-registro">
+            <h2 class="titulo-centrado">Regístrate en HealthSync</h2>
+            <form action="#">
+                <section class="grupo-form">
+                    <label>Nombre Completo</label>
+                    <input type="text" placeholder="Juan Pérez" required>
+                </section>
+
+                <section class="grupo-form">
+                    <label>Correo Electrónico</label>
+                    <input type="email" placeholder="juan@ejemplo.com" required>
+                </section>
+
+                <section class="grupo-form">
+                    <label>Contraseña</label>
+                    <input type="password" required>
+                </section>
+
+                <section class="grupo-form">
+                    <label>Plan Seleccionado</label>
+                    <select>
+                        <option>Básico (29.99€)</option>
+                        <option>Intermedio (49.99€)</option>
+                        <option>Avanzado (79.99€)</option>
+                    </select>
+                </section>
+
+                <section class="grupo-form">
+                    <label>Método de Pago</label>
+                    <select>
+                        <option>Tarjeta de Crédito</option>
+                        <option>PayPal</option>
+                    </select>
+                </section>
+
+                <section class="grupo-form grupo-checkbox">
+                    <input type="checkbox" required class="input-auto">
+                    <label class="label-normal">Acepto los Términos y Condiciones</label>
+                </section>
+
+                <button type="submit" class="boton boton-principal boton-sin-borde-cursor">Completar Registro</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <section class="contenido-pie">
+            <nav class="columna-pie">
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="planes.html">Planes de Alimentación</a></li>
+                    <li><a href="rutinas.html">Rutinas de Ejercicio</a></li>
+                    <li><a href="seguimiento.html">Seguimiento</a></li>
+                    <li><a href="comunidad.html">Comunidad</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+
+            <nav class="columna-pie">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="soporte.html">Soporte</a></li>
+                </ul>
+            </nav>
+
+            <nav class="columna-pie">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="sobrenosotros.html">Sobre Nosotros</a></li>
+                    <li><a href="equipo.html">Equipo</a></li>
+                    <li><a href="trabajaconnosotros.html">Trabaja con Nosotros</a></li>
+                </ul>
+            </nav>
+
+            <section class="columna-pie suscripcion">
+                <h4>Newsletter</h4>
+                <p>Suscríbete y recibe consejos exclusivos.</p>
+                <form action="#">
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit" class="boton boton-principal boton-suscribir">Suscribirse</button>
+                </form>
+            </section>
+        </section>
+
+        <section class="pie-abajo">
+            <section>
+                <small>&copy; 2024 HealthSync. Todos los derechos reservados.</small>
+                <br>
+                <small>
+                    <a href="#" class="enlace-legal">Política de Privacidad</a> |
+                    <a href="#" class="enlace-legal">Términos de Servicio</a>
+                </small>
+            </section>
+            <span class="redes-pie">
+                <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://x.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </span>
+        </section>
+    </footer>
+
+</body>
+
+</html>
