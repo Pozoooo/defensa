@@ -20,6 +20,7 @@
     --texto: #333;
     --fondo-suave: #f4f4f4;
     --blanco: #ffffff;
+    --verde: #b4ffcd;
     --fuente-base: 'Montserrat', sans-serif;
     --fuente-titulos: 'Lato', sans-serif;
 }
@@ -1054,4 +1055,60 @@ body {
 /* Quitar barreras */
 .sin-barra .barra-movimiento {
     display: none;
+}
+
+
+.imagen-envio {
+    height: 200px;
+    width: 200px;
+    background-color: #eee;
+    background-size: cover;
+}
+
+
+/* Tarjeta de contacto */
+.tarjeta-contacto {
+    background: var(--verde);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 500px;
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.1); 
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #eee;
+    margin-right: 10px;
+}
+
+/* Iframe de Mapa */
+.mapa {
+    width: 50;
+    height: 50;
+    float: right;
+    margin-left: 20px;
+    border-radius: 20px; 
+}
+.mapa2{
+    width: 50;
+    height: 50;
+    float: right;
+    margin-left: 20px;
+    border-radius: 20px; 
+}
+
+/* Colores para tabla envio */
+.azul{
+    background-color: #8acecd;
+}
+.rojo{
+    background-color: #ecccbf;
+}
+.azul2{
+    background-color: #469693;
+}
+
+.imagen-movil {
+    height: 100px;
+    width: 300%;
+    background-color: #eee;
+    background-size: cover;
 }
